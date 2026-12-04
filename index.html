@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Fest Management System | TechFest 2026</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #3730a3;
+            --secondary: #7c3aed;
+            --dark: #111827;
+            --gray-dark: #374151;
+            --gray-muted: #6b7280;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --border: #e5e7eb;
+            --warning: #f59e0b;
+            --success: #059669;
+            --danger: #dc2626;
+            --blue: #2563eb;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: var(--bg-light);
+            color: var(--dark);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        .container {
+            width: 100%;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: var(--dark);
+            color: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+        .navbar-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.9rem 0;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .navbar-brand {
+            font-size: 1.25rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .navbar-brand span.star {
+            color: var(--warning);
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+        .nav-links a {
+            color: #d1d5db;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--white);
+            font-weight: 600;
+        }
+        .nav-actions {
+            display: flex;
+            gap: 0.6rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+        .btn-sm {
+            padding: 0.4rem 0.85rem;
+            font-size: 0.85rem;
+        }
+        .btn-lg {
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+        }
+        .btn-pill {
+            border-radius: 50rem;
+        }
+        .btn-outline-light {
+            border-color: rgba(255, 255, 255, 0.6);
+            color: var(--white);
+            background: transparent;
+        }
+        .btn-outline-light:hover {
+            background: var(--white);
+            color: var(--dark);
+        }
+        .btn-warning {
+            background-color: var(--warning);
+            color: var(--dark);
+        }
+        .btn-warning:hover {
+            background-color: #d97706;
+        }
+        .btn-light {
+            background-color: var(--white);
+            color: var(--primary);
+        }
+        .btn-light:hover {
+            background-color: #f3f4f6;
+        }
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+        .btn-outline-primary {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--white);
+        }
+        .btn-outline-primary:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+        .w-100 {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--white);
+            padding: 4.5rem 0 5.5rem;
+            text-align: center;
+            border-bottom-left-radius: 2rem;
+            border-bottom-right-radius: 2rem;
+            box-shadow: 0 10px 25px rgba(79, 70, 229, 0.2);
+        }
+        .hero-badge {
+            display: inline-block;
+            background-color: var(--warning);
+            color: var(--dark);
+            padding: 0.4rem 1rem;
+            border-radius: 50rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .hero-section h1 {
+            font-size: 2.75rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        .hero-section p {
+            font-size: 1.15rem;
+            max-width: 680px;
+            margin: 0 auto 2rem;
+            opacity: 0.95;
+        }
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Quick Stats */
+        .stats-section {
+            margin-top: -2.5rem;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        .stat-card {
+            background: var(--white);
+            padding: 1.25rem;
+            border-radius: 1rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+        .stat-card h3 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 0.2rem;
+        }
+        .stat-card small {
+            color: var(--gray-muted);
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        .text-primary { color: var(--primary); }
+        .text-success { color: var(--success); }
+        .text-warning { color: var(--warning); }
+        .text-danger { color: var(--danger); }
+
+        /* Events Section */
+        .events-section {
+            padding: 4rem 0;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .section-header h2 {
+            font-size: 1.85rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+        .section-header p {
+            color: var(--gray-muted);
+        }
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            padding: 0.45rem 0.85rem;
+            width: 100%;
+            max-width: 320px;
+        }
+        .search-box input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 0.9rem;
+            margin-left: 0.5rem;
+        }
+
+        /* Filters */
+        .filter-bar {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        /* Event Cards Grid */
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .event-card {
+            background: var(--white);
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .event-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+        }
+        .card-banner {
+            height: 165px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        .banner-tech { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+        .banner-cult { background: linear-gradient(135deg, #db2777, #9d174d); }
+        .banner-sport { background: linear-gradient(135deg, #059669, #047857); }
+        .banner-work { background: linear-gradient(135deg, #d97706, #b45309); }
+
+        .badge-category {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.35em 0.8em;
+            border-radius: 50rem;
+            color: var(--white);
+        }
+        .bg-blue { background-color: var(--blue); }
+        .bg-danger { background-color: var(--danger); }
+        .bg-success { background-color: var(--success); }
+        .bg-warning { background-color: var(--warning); color: var(--dark); }
+        .bg-gray { background-color: var(--gray-muted); }
+
+        .card-body {
+            padding: 1.4rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .card-desc {
+            color: var(--gray-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+        .card-meta {
+            list-style: none;
+            font-size: 0.85rem;
+            color: var(--gray-dark);
+            margin-bottom: 1.25rem;
+        }
+        .card-meta li {
+            margin-bottom: 0.35rem;
+        }
+        .d-none {
+            display: none !important;
+        }
+        .no-results {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--gray-muted);
+        }
+
+        /* Leaderboard Section */
+        .leaderboard-section {
+            background-color: var(--white);
+            padding: 4rem 0;
+            border-top: 1px solid var(--border);
+        }
+        .text-center {
+            text-align: center;
+        }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-4 { margin-bottom: 2rem; }
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 0.85rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        thead {
+            background-color: var(--dark);
+            color: var(--white);
+        }
+        th, td {
+            padding: 0.95rem 1.15rem;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.92rem;
+        }
+        tbody tr:hover {
+            background-color: #f9fafb;
+        }
+        .badge-pill {
+            display: inline-block;
+            padding: 0.25rem 0.65rem;
+            border-radius: 50rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: var(--white);
+            padding: 2rem 0;
+            text-align: center;
+        }
+        footer p {
+            margin-bottom: 0.25rem;
+            font-weight: 600;
+        }
+        footer small {
+            color: #9ca3af;
+        }
+
+        @media (max-width: 640px) {
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dynamic Role-Based Navbar (includes/navbar.php) -->
+    <nav class="navbar">
+        <div class="container navbar-inner">
+            <a class="navbar-brand" href="index.html">
+                <span class="star">&#9733;</span> CollegeFest 2026
+            </a>
+            <ul class="nav-links">
+                <li><a class="active" href="#home">Home</a></li>
+                <li><a href="#events">Events</a></li>
+                <li><a href="#leaderboard">Leaderboard</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="login.php" class="btn btn-outline-light btn-sm">Login</a>
+                <a href="register.php" class="btn btn-warning btn-sm">Student Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero-section">
+        <div class="container">
+            <span class="hero-badge">Annual Technical, Cultural &amp; Sports Extravaganza</span>
+            <h1>Welcome to College Fest 2026</h1>
+            <p>
+                Explore live competitions, register with one click, generate your digital entry pass, and track real-time event leaderboards.
+            </p>
+            <div class="hero-buttons">
+                <a href="#events" class="btn btn-light btn-lg">Explore Events</a>
+                <a href="register.php" class="btn btn-outline-light btn-lg">Get Your Digital Pass</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Quick Stats Banner -->
+    <section class="container stats-section">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3 class="text-primary">4</h3>
+                <small>Event Categories</small>
+            </div>
+            <div class="stat-card">
+                <h3 class="text-success">15+</h3>
+                <small>Live Competitions</small>
+            </div>
+            <div class="stat-card">
+                <h3 class="text-warning">500+</h3>
+                <small>Student Participants</small>
+            </div>
+            <div class="stat-card">
+                <h3 class="text-danger">100%</h3>
+                <small>Digital Check-In</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dynamic Event Catalog Section (Task 5.1) -->
+    <section id="events" class="container events-section">
+        <div class="section-header">
+            <div>
+                <h2>Upcoming Fest Events</h2>
+                <p>Filter by category or search to book your spot before seats fill up.</p>
+            </div>
+            <div class="search-box">
+                <span>&#128269;</span>
+                <input type="text" id="eventSearch" placeholder="Search events or venues...">
+            </div>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div class="filter-bar" id="categoryFilters">
+            <button class="btn btn-primary btn-sm btn-pill active" data-category="All">All Events</button>
+            <button class="btn btn-outline-primary btn-sm btn-pill" data-category="Technical">Technical</button>
+            <button class="btn btn-outline-primary btn-sm btn-pill" data-category="Cultural">Cultural</button>
+            <button class="btn btn-outline-primary btn-sm btn-pill" data-category="Sports">Sports</button>
+            <button class="btn btn-outline-primary btn-sm btn-pill" data-category="Workshop">Workshop</button>
+        </div>
+
+        <!-- Event Cards Grid -->
+        <div class="events-grid" id="eventsContainer">
+
+            <!-- Event 1: Seed Data from college_fest.sql -->
+            <div class="event-card event-item" data-category="Technical">
+                <div class="card-banner banner-tech">
+                    <span>&lt;/&gt;</span>
+                    <span class="badge-category bg-blue">Technical</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">CodeSprint Hackathon</h3>
+                    <p class="card-desc">
+                        24-hour coding challenge to build innovative web and mobile solutions.
+                    </p>
+                    <ul class="card-meta">
+                        <li><strong>Date:</strong> 15 Mar 2026 | 09:00 AM</li>
+                        <li><strong>Venue:</strong> Computer Lab Block A</li>
+                        <li><strong>Capacity:</strong> 60 Seats</li>
+                    </ul>
+                    <a href="student/register_event.php?event_id=1" class="btn btn-primary w-100">
+                        Register Now
+                    </a>
+                </div>
+            </div>
+
+            <!-- Event 2: Seed Data from college_fest.sql -->
+            <div class="event-card event-item" data-category="Cultural">
+                <div class="card-banner banner-cult">
+                    <span>&#9835;</span>
+                    <span class="badge-category bg-danger">Cultural</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Battle of Bands</h3>
+                    <p class="card-desc">
+                        Live musical showdown featuring college rock and fusion bands.
+                    </p>
+                    <ul class="card-meta">
+                        <li><strong>Date:</strong> 16 Mar 2026 | 05:00 PM</li>
+                        <li><strong>Venue:</strong> Main Open Air Auditorium</li>
+                        <li><strong>Capacity:</strong> 20 Bands</li>
+                    </ul>
+                    <a href="student/register_event.php?event_id=2" class="btn btn-primary w-100">
+                        Register Now
+                    </a>
+                </div>
+            </div>
+
+            <!-- Event 3: Sports Sample -->
+            <div class="event-card event-item" data-category="Sports">
+                <div class="card-banner banner-sport">
+                    <span>&#9917;</span>
+                    <span class="badge-category bg-success">Sports</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Inter-Dept Futsal Cup</h3>
+                    <p class="card-desc">
+                        Fast-paced 5-a-side knockout football tournament across all college departments.
+                    </p>
+                    <ul class="card-meta">
+                        <li><strong>Date:</strong> 17 Mar 2026 | 10:00 AM</li>
+                        <li><strong>Venue:</strong> Central Sports Ground</li>
+                        <li><strong>Capacity:</strong> 32 Teams</li>
+                    </ul>
+                    <a href="student/register_event.php?event_id=3" class="btn btn-primary w-100">
+                        Register Now
+                    </a>
+                </div>
+            </div>
+
+            <!-- Event 4: Workshop Sample -->
+            <div class="event-card event-item" data-category="Workshop">
+                <div class="card-banner banner-work">
+                    <span>&#9881;</span>
+                    <span class="badge-category bg-warning">Workshop</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">AI &amp; Cloud Deployment Bootcamp</h3>
+                    <p class="card-desc">
+                        Hands-on session on building and deploying full-stack web apps on cloud servers.
+                    </p>
+                    <ul class="card-meta">
+                        <li><strong>Date:</strong> 18 Mar 2026 | 02:00 PM</li>
+                        <li><strong>Venue:</strong> Seminar Hall 2</li>
+                        <li><strong>Capacity:</strong> 50 Seats</li>
+                    </ul>
+                    <a href="student/register_event.php?event_id=4" class="btn btn-primary w-100">
+                        Register Now
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Empty State Message -->
+        <div id="noResultsMessage" class="no-results d-none">
+            <h3>No matching events found.</h3>
+            <p>Try clearing your search term or selecting another category.</p>
+        </div>
+    </section>
+
+    <!-- Published Results & Leaderboard Preview (Task 4.4) -->
+    <section id="leaderboard" class="leaderboard-section">
+        <div class="container">
+            <div class="text-center mb-4">
+                <h2 class="mb-2">Published Results &amp; Leaderboard</h2>
+                <p style="color: var(--gray-muted);">Official 1st, 2nd, and 3rd place winners declared by event coordinators.</p>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Event Name</th>
+                            <th>Category</th>
+                            <th>Position</th>
+                            <th>Winner Name</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>CodeSprint Hackathon</strong></td>
+                            <td><span class="badge-pill bg-blue">Technical</span></td>
+                            <td><span class="badge-pill bg-warning">1st Place</span></td>
+                            <td>Aarav Sharma (CSE)</td>
+                            <td style="color: var(--gray-muted);">Best Full-Stack Architecture</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Battle of Bands</strong></td>
+                            <td><span class="badge-pill bg-danger">Cultural</span></td>
+                            <td><span class="badge-pill bg-gray">2nd Place</span></td>
+                            <td>The Echoes</td>
+                            <td style="color: var(--gray-muted);">Outstanding Live Arrangement</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reusable Footer (includes/footer.php) -->
+    <footer>
+        <div class="container">
+            <p>College Fest Management System</p>
+            <small>Built with Core PHP, MySQL, HTML5, CSS3 &amp; JavaScript</small>
+        </div>
+    </footer>
+
+    <!-- Live Search & Category Filter Script (assets/js/script.js) -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const filterButtons = document.querySelectorAll("#categoryFilters button");
+            const searchInput = document.getElementById("eventSearch");
+            const eventItems = document.querySelectorAll(".event-item");
+            const noResultsMsg = document.getElementById("noResultsMessage");
+
+            let activeCategory = "All";
+
+            function filterEvents() {
+                const searchTerm = searchInput.value.toLowerCase().trim();
+                let visibleCount = 0;
+
+                eventItems.forEach(item => {
+                    const itemCategory = item.getAttribute("data-category");
+                    const itemText = item.textContent.toLowerCase();
+
+                    const matchesCategory = activeCategory === "All" || itemCategory === activeCategory;
+                    const matchesSearch = itemText.includes(searchTerm);
+
+                    if (matchesCategory && matchesSearch) {
+                        item.classList.remove("d-none");
+                        visibleCount++;
+                    } else {
+                        item.classList.add("d-none");
+                    }
+                });
+
+                noResultsMsg.classList.toggle("d-none", visibleCount > 0);
+            }
+
+            filterButtons.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    filterButtons.forEach(b => {
+                        b.classList.remove("btn-primary", "active");
+                        b.classList.add("btn-outline-primary");
+                    });
+                    btn.classList.remove("btn-outline-primary");
+                    btn.classList.add("btn-primary", "active");
+
+                    activeCategory = btn.getAttribute("data-category");
+                    filterEvents();
+                });
+            });
+
+            searchInput.addEventListener("input", filterEvents);
+        });
+    </script>
+</body>
+</html>
